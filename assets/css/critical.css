@@ -826,7 +826,7 @@ summary:focus-visible,
   gap: 40px;
   padding: 54px 60px;
   border-radius: 14px;
-  background: linear-gradient(120deg, var(--mlv-orange-dark) 0%, #8f2708 100%);
+  background: linear-gradient(120deg, var(--mlv-accent-bg) 0%, #8f2708 100%);
   overflow: hidden;
 }
 
