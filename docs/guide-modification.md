@@ -4,6 +4,8 @@ Ce guide s'adresse à la personne qui met à jour le contenu du site **Mécaniqu
 
 Pour la documentation technique complète, voir le [README principal](../README.md).
 
+> ⚠️ **Source de vérité CSS (2026-11).** Les pages chargent uniquement `assets/css/critical.css` et `assets/css/deferred.css`. Ces deux fichiers sont désormais les seuls à modifier. Les anciens fichiers sources (`all.css`, `bootstrap.min.css`, `style.min.css`, `phase1.css`, `phase2.css`, `assets/sass/style.css`, `swiper-bundle.min.css`) sont conservés à titre historique mais ne sont plus référencés : une modification dans ces fichiers n'a aucun effet sur le site.
+
 ---
 
 ## Avant de commencer

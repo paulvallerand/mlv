@@ -1,16 +1,16 @@
 // Service worker — cache des assets statiques pour une expérience mobile plus rapide
 const CACHE = 'mlv-v13';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/notre-mission.html',
-  '/contact.html',
-  '/services-tous.html',
-  '/assets/css/critical.css',
-  '/assets/css/deferred.css',
-  '/assets/js/custom.min.js',
-  '/assets/img/logo-1.webp',
-  '/assets/img/banner.webp',
+  './',
+  './index.html',
+  './notre-mission.html',
+  './contact.html',
+  './services-tous.html',
+  './assets/css/critical.css',
+  './assets/css/deferred.css',
+  './assets/js/custom.min.js',
+  './assets/img/logo-1.webp',
+  './assets/img/banner.webp',
 ];
 
 self.addEventListener('install', (e) => {
@@ -36,11 +36,12 @@ self.addEventListener('fetch', (e) => {
   // HTML : network-first, fallback cache
   if (req.headers.get('accept') && req.headers.get('accept').includes('text/html')) {
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req).then(async (res) => {
         const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
+        const c = await caches.open(CACHE);
+        await c.put(req, copy);
         return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match('/index.html')))
+      }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }
@@ -49,10 +50,11 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((res) => {
+      return fetch(req).then(async (res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          const c = await caches.open(CACHE);
+          await c.put(req, copy);
         }
         return res;
       });

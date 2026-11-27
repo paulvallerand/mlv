@@ -139,7 +139,7 @@
 </script>
 
 	<!-- Meta mobile / PWA -->
-	<meta name="theme-color" content="#f0522d">
+	<meta name="theme-color" content="#10282e">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 	<meta name="apple-mobile-web-app-title" content="Mécanique Luc Vallerand">
@@ -158,8 +158,8 @@
 	<link rel="preload" as="font" type="font/woff2" href="assets/webfonts/fa-solid-900.woff2" crossorigin>
 	<link rel="preload" as="font" type="font/woff2" href="assets/webfonts/fa-brands-400.woff2" crossorigin>
 	<!-- Polices Google (chargement non bloquant) -->
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
-	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap"></noscript>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap"></noscript>
 	<!-- CSS consolide (critique) -->
 	<link rel="stylesheet" href="assets/css/critical.css">
 	<!-- CSS consolide (differe) -->
@@ -178,11 +178,11 @@
 	</div>
 
 	<!-- Header Area Start -->
-	<div class="header__area">
+	<header class="header__area">
 		<div class="container custom-container">
 			<div class="header__area-box">
 				<div class="header__area-box-logo">
-					<a href="index.html" class="d-flex header__brand-link"> <img src="assets/img/logo-1.webp" alt="Mécanique Luc Vallerand" width="304" height="304" class="header__brand-logo" decoding="async"> 
+					<a href="index.html" class="d-flex header__brand-link"> <img src="assets/img/logo-1.webp" alt="" width="304" height="304" class="header__brand-logo" decoding="async"> 
 						<div class="title_mecanique d-flex header__brand-title">
 						<span class="header__brand-name">Mécanique</span> 
 							<span class="header__brand-accent">Luc Vallerand</span> 
@@ -190,7 +190,7 @@
 </a>
 					<div class="responsive-menu"></div>
 				</div>
-				<div class="header__area-box-main-menu one meanmenu-responsive">
+				<nav class="header__area-box-main-menu one meanmenu-responsive" id="nav" aria-label="Navigation principale">
 					<ul id="mobilemenu">
 						<li class="menu-item"><a href="index.html">Accueil</a>
 						</li>
@@ -208,11 +208,11 @@
 						<li><a href="notre-mission.html">Notre mission</a></li>
 						<li><a href="contact.html">Contact</a> </li>
 					</ul>
-				</div>
+				</nav>
 
 			</div>
 		</div>
-	</div>
+	</header>
 	<!-- Header Area End -->
 <main>
 	<!-- Banner Area Start -->
@@ -264,36 +264,36 @@
 						<div class="swiper-wrapper">
 							<div class="features__area-item swiper-slide"> <img src="assets/img/features-4.webp" alt="Découpe de métal en atelier" width="480" height="380" loading="lazy" decoding="async">
 								<div class="features__area-item-content">
-									<div class="features__area-item-content-icon"> <a href="services-decoupe.html" aria-label="Voir le service Découpe"><i class="fas fa-plus"></i></a> </div>
-									<h2><a href="services-decoupe.html">Découpe</a></h2>
+									<div class="features__area-item-content-icon"> <a href="services-decoupe.html" aria-label="Voir le service Découpe"><i class="fas fa-plus" aria-hidden="true"></i></a> </div>
+									<h3><a href="services-decoupe.html">Découpe</a></h3>
 									<p>Découpe sur mesure</p>
 								</div>
 							</div>
 							<div class="features__area-item features__area-item-hover swiper-slide"> <img src="assets/img/features-2.webp" alt="Fabrication de pièces métalliques" width="480" height="380" loading="lazy" decoding="async">
 								<div class="features__area-item-content">
-									<div class="features__area-item-content-icon"> <a href="services-fabrication.html" aria-label="Voir le service Fabrication"><i class="fas fa-plus"></i></a> </div>
-									<h2><a href="services-fabrication.html">Fabrication</a></h2>
+									<div class="features__area-item-content-icon"> <a href="services-fabrication.html" aria-label="Voir le service Fabrication"><i class="fas fa-plus" aria-hidden="true"></i></a> </div>
+									<h3><a href="services-fabrication.html">Fabrication</a></h3>
 									<p>Fabrication de précision</p>
 								</div>
 							</div>
 							<div class="features__area-item swiper-slide"> <img src="assets/img/features-3.webp" alt="Installation de structure métallique" width="480" height="380" loading="lazy" decoding="async">
 								<div class="features__area-item-content">
-									<div class="features__area-item-content-icon"> <a href="services-installation.html" aria-label="Voir le service Installation"><i class="fas fa-plus"></i></a> </div>
-									<h2><a href="services-installation.html">Installation</a></h2>
+									<div class="features__area-item-content-icon"> <a href="services-installation.html" aria-label="Voir le service Installation"><i class="fas fa-plus" aria-hidden="true"></i></a> </div>
+									<h3><a href="services-installation.html">Installation</a></h3>
 									<p>Installation sur site</p>
 								</div>
 							</div>
 							<div class="features__area-item swiper-slide"> <img src="assets/img/features-1.webp" alt="Modification de pièce métallique" width="480" height="380" loading="lazy" decoding="async">
 								<div class="features__area-item-content">
-									<div class="features__area-item-content-icon"> <a href="services-modification.html" aria-label="Voir le service Modification"><i class="fas fa-plus"></i></a> </div>
-									<h2><a href="services-modification.html">Modification</a></h2>
+									<div class="features__area-item-content-icon"> <a href="services-modification.html" aria-label="Voir le service Modification"><i class="fas fa-plus" aria-hidden="true"></i></a> </div>
+									<h3><a href="services-modification.html">Modification</a></h3>
 									<p>Modification d’équipements</p>
 								</div>
 							</div>
 							<div class="features__area-item swiper-slide"> <img src="images/réparation/os1.webp" alt="Réparation de pièce métallique" width="1024" height="576" loading="lazy" decoding="async">
 								<div class="features__area-item-content">
-									<div class="features__area-item-content-icon"> <a href="services-reparation.html" aria-label="Voir le service Réparation"><i class="fas fa-plus"></i></a> </div>
-									<h2><a href="services-reparation.html">Réparation</a></h2>
+									<div class="features__area-item-content-icon"> <a href="services-reparation.html" aria-label="Voir le service Réparation"><i class="fas fa-plus" aria-hidden="true"></i></a> </div>
+									<h3><a href="services-reparation.html">Réparation</a></h3>
 									<p>Réparation et remise en service</p>
 								</div>
 							</div>
@@ -309,8 +309,8 @@
 	<!-- Features Area End -->
 	<!-- Features Area End -->
 	<!-- Services Area Start -->
-	<div class="services__area mlv-services section-padding" data-background="assets/img/services.webp">
-		<div class="container">
+	<div class="services__area mlv-services section-padding">
+		<div class="container custom-container">
 			<div class="row mb-60">
 				<div class="col-xl-12">
 					<div class="services__area-title lg-t-center">
@@ -329,7 +329,7 @@
 							</div>
 						</div>
 						<div class="services__area-item-content">
-							<h2><a href="services-decoupe.html">Découpe</a></h2>
+							<h3><a href="services-decoupe.html">Découpe</a></h3>
 							<p>Découpe précise de l'acier, de l'aluminium et de pièces industrielles.</p>
 						</div>
 					</div>
@@ -344,7 +344,7 @@
 							</div>
 						</div>
 						<div class="services__area-item-content">
-							<h2><a href="services-fabrication.html">Fabrication</a></h2>
+							<h3><a href="services-fabrication.html">Fabrication</a></h3>
 							<p>Fabrication de pièces et structures métalliques sur mesure.</p>
 						</div>
 					</div>
@@ -359,7 +359,7 @@
 							</div>
 						</div>
 						<div class="services__area-item-content">
-							<h2><a href="services-installation.html">Installation</a></h2>
+							<h3><a href="services-installation.html">Installation</a></h3>
 							<p>Installation soignée de vos équipements et structures métalliques.</p>
 						</div>
 					</div>
@@ -374,7 +374,7 @@
 							</div>
 						</div>
 						<div class="services__area-item-content">
-							<h2><a href="services-modification.html">Modification</a></h2>
+							<h3><a href="services-modification.html">Modification</a></h3>
 							<p>Adaptation et renforcement de pièces et structures existantes.</p>
 						</div>
 					</div>
@@ -389,7 +389,7 @@
 							</div>
 						</div>
 						<div class="services__area-item-content">
-							<h2><a href="services-reparation.html">Réparation</a></h2>
+							<h3><a href="services-reparation.html">Réparation</a></h3>
 							<p>Diagnostic, soudage et remise en service.</p>
 						</div>
 					</div>
@@ -494,7 +494,7 @@
 		<div class="container">
 			<div class="row">
 				<div class="col-xl-12">
-					<div class="video__area-play-icon video-pulse"> <a class="video-popup" href="https://www.youtube.com/watch?v=k8x2J3vZwwg" target="_blank" rel="noopener" aria-label="Lire la vidéo de présentation sur YouTube"><i class="fas fa-play" aria-hidden="true"></i></a> </div>
+					<div class="video__area-play-icon video-pulse"> <a class="video-popup" href="https://www.youtube.com/watch?v=k8x2J3vZwwg" target="_blank" rel="noopener" aria-label="Lire la vidéo de présentation sur YouTube (nouvelle fenêtre)"><i class="fas fa-play" aria-hidden="true"></i></a> </div>
 				</div>
 			</div>
 		</div>
@@ -510,19 +510,19 @@
 			</div>
 			<div class="row">
 				<div class="col-xl-4 col-lg-4 col-md-6">
-					<figure class="mlv-project">
+					<figure class="mlv-project" tabindex="0" role="button" aria-label="Agrandir : Fabrication à l’unité">
 						<img src="images/fabrication/fabrication-1.webp" srcset="images/fabrication/fabrication-1-640.webp 640w, images/fabrication/fabrication-1.webp 1024w" sizes="(max-width: 767px) 100vw, 33vw" alt="Pièce métallique fabriquée sur mesure" width="1024" height="678" loading="lazy" decoding="async">
 						<figcaption><strong>Fabrication à l’unité</strong>Pièce réalisée selon les dimensions validées avec le client.</figcaption>
 					</figure>
 				</div>
 				<div class="col-xl-4 col-lg-4 col-md-6">
-					<figure class="mlv-project">
+					<figure class="mlv-project" tabindex="0" role="button" aria-label="Agrandir : Avant / après">
 						<img src="images/fabrication/avant-apres-1-officiel.webp" srcset="images/fabrication/avant-apres-1-officiel-640.webp 640w, images/fabrication/avant-apres-1-officiel.webp 1024w" sizes="(max-width: 767px) 100vw, 33vw" alt="Fabrication métallique - résultat avant et après" width="1024" height="700" loading="lazy" decoding="async">
 						<figcaption><strong>Avant / après</strong>Fabrication métallique : état initial et résultat après travaux.</figcaption>
 					</figure>
 				</div>
 				<div class="col-xl-4 col-lg-4 col-md-6">
-					<figure class="mlv-project">
+					<figure class="mlv-project" tabindex="0" role="button" aria-label="Agrandir : Installation sur site">
 						<img src="images/installation/avant-apres-1.webp" srcset="images/installation/avant-apres-1-640.webp 640w, images/installation/avant-apres-1.webp 1024w" sizes="(max-width: 767px) 100vw, 33vw" alt="Installation de structure métallique" width="1024" height="700" loading="lazy" decoding="async">
 						<figcaption><strong>Installation sur site</strong>Structure mise en place et ajustée selon les dimensions réelles.</figcaption>
 					</figure>
@@ -594,15 +594,9 @@
 				<div class="mlv-footer__brand">
 					<a href="index.html"><img src="assets/img/logo-1.webp" alt="Mécanique Luc Vallerand" width="304" height="304" class="mlv-footer__logo" loading="lazy" decoding="async"></a>
 					<p>Fabrication, maintenance industrielle et soudage sur mesure depuis 2019, à Saint-Honoré-de-Shenley.</p>
-					<div class="footer__area-widget-about-social">
-						<ul>
-							<li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
-							<li><a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
-						</ul>
-					</div>
 				</div>
 				<div class="mlv-footer__col">
-					<h2>Services</h2>
+					<h3>Services</h3>
 					<ul>
 						<li><a href="services-decoupe.html">Découpe</a></li>
 						<li><a href="services-fabrication.html">Fabrication</a></li>
@@ -614,7 +608,7 @@
 					</ul>
 				</div>
 				<div class="mlv-footer__col">
-					<h2>Navigation</h2>
+					<h3>Navigation</h3>
 					<ul>
 						<li><a href="index.html">Accueil</a></li>
 						<li><a href="services-tous.html">Tous nos services</a></li>
@@ -623,7 +617,7 @@
 					</ul>
 				</div>
 				<div class="mlv-footer__col mlv-footer__contact">
-					<h2>Nous joindre</h2>
+					<h3>Nous joindre</h3>
 					<ul>
 						<li><i class="fas fa-location-dot" aria-hidden="true"></i><span>524 rue Principale<br>Saint-Honoré-de-Shenley (Québec)<br>G0M 1V0</span></li>
 						<li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+14183134032">418-313-4032</a></li>
@@ -639,7 +633,7 @@
 	</footer>
 	<!-- Footer Area End -->
 	<!-- Mobile Call Bar Start -->
-	<a href="tel:+14183134032" class="mlv-callbar" aria-label="Appeler Mécanique Luc Vallerand au 418-313-4032">
+	<a href="tel:+14183134032" class="mlv-callbar">
 		<i class="fas fa-phone" aria-hidden="true"></i>
 		<span>Appeler au 418-313-4032</span>
 	</a>

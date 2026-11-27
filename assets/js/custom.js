@@ -35,6 +35,7 @@
 
 	/*========== Menu mobile maison (LIB-05 / LIB-06) ==========*/
 	var MLV_MENU_BREAKPOINT = 991;
+	var mlvExpandCounter = 0;
 	function mlvSyncMobileMenu() {
 		var container = document.querySelector(".responsive-menu");
 		var target = document.querySelector(".meanmenu-responsive");
@@ -73,6 +74,12 @@
 		var nav = document.createElement("nav");
 		nav.className = "mean-nav";
 		nav.innerHTML = target.innerHTML;
+		// Le clone ne doit jamais dupliquer les identifiants du menu d'origine.
+		nav.removeAttribute("id");
+		var clonedTopUl = nav.querySelector("ul");
+		if (clonedTopUl) {
+			clonedTopUl.removeAttribute("id");
+		}
 
 		bar.appendChild(reveal);
 		bar.appendChild(nav);
@@ -84,11 +91,19 @@
 		});
 
 		nav.querySelectorAll("li").forEach(function (li) {
-			if (li.querySelector(":scope > ul") && !li.querySelector(":scope > .mean-expand")) {
-				var exp = document.createElement("a");
+			var submenu = li.querySelector(":scope > ul");
+			if (submenu && !li.querySelector(":scope > .mean-expand")) {
+				mlvExpandCounter += 1;
+				if (!submenu.id) {
+					submenu.id = "mlv-submenu-" + mlvExpandCounter;
+				}
+				var exp = document.createElement("button");
+				exp.type = "button";
 				exp.className = "mean-expand";
-				exp.href = "#";
+				exp.id = "mlv-expand-" + mlvExpandCounter;
 				exp.setAttribute("aria-label", "Déplier le sous-menu");
+				exp.setAttribute("aria-controls", submenu.id);
+				exp.setAttribute("aria-expanded", "false");
 				exp.textContent = "+";
 				li.appendChild(exp);
 			}
@@ -121,6 +136,8 @@
 					container.querySelectorAll(".mean-expand").forEach(function (exp) {
 						exp.classList.remove("mean-clicked");
 						exp.textContent = "+";
+						exp.setAttribute("aria-expanded", "false");
+						exp.setAttribute("aria-label", "Déplier le sous-menu");
 					});
 					container.querySelectorAll(".mean-nav ul ul").forEach(function (sub) {
 						sub.style.display = "none";
@@ -144,18 +161,13 @@
 			if (!ulSub || ulSub.tagName !== "UL") {
 				ulSub = li ? li.querySelector(":scope > ul") : null;
 			}
-			if (expand.classList.contains("mean-clicked")) {
-				expand.classList.remove("mean-clicked");
-				expand.textContent = "+";
-				if (ulSub) {
-					ulSub.style.display = "none";
-				}
-			} else {
-				expand.classList.add("mean-clicked");
-				expand.textContent = "-";
-				if (ulSub) {
-					ulSub.style.display = "block";
-				}
+			var opening = !expand.classList.contains("mean-clicked");
+			expand.classList.toggle("mean-clicked", opening);
+			expand.textContent = opening ? "-" : "+";
+			expand.setAttribute("aria-expanded", opening ? "true" : "false");
+			expand.setAttribute("aria-label", opening ? "Replier le sous-menu" : "Déplier le sous-menu");
+			if (ulSub) {
+				ulSub.style.display = opening ? "block" : "none";
 			}
 			return;
 		}
@@ -195,71 +207,6 @@
 		});
 	}
 
-	/*========== Menu accordéon  ==========*/
-	document.querySelectorAll(".toggle-menu").forEach(function (tm) {
-		var ul = tm.querySelector("ul");
-		var a = tm.querySelector("a");
-		if (ul) {
-			ul.style.display = "none";
-		}
-		if (a) {
-			a.addEventListener("click", function (e) {
-				e.preventDefault();
-				if (ul) {
-					ul.style.display = (ul.style.display === "none" || ul.style.display === "") ? "block" : "none";
-				}
-				var change = a.querySelector(".change");
-				if (change) {
-					if (change.classList.contains("fa-angle-up")) {
-						change.classList.remove("fa-angle-up");
-						change.classList.add("fa-angle-down");
-					} else {
-						change.classList.remove("fa-angle-down");
-						change.classList.add("fa-angle-up");
-					}
-				}
-			});
-		}
-	});
-
-	/*========== FAQ  ==========*/
-	document.querySelectorAll(".faq-item-card-header").forEach(function (header) {
-		header.addEventListener("click", function () {
-			var content = header.nextElementSibling;
-			if (!content) {
-				return;
-			}
-			if (content.classList.contains("active")) {
-				content.classList.remove("active");
-				content.style.display = "none";
-				var i = header.querySelector("i");
-				if (i) {
-					i.classList.remove("fa-angle-up");
-					i.classList.add("fa-angle-down");
-				}
-			} else {
-				document.querySelectorAll(".faq-item-card-header-content").forEach(function (c) {
-					c.classList.remove("active");
-					c.style.display = "none";
-				});
-				document.querySelectorAll(".faq-item-card .faq-item-card-header i").forEach(function (ic) {
-					ic.classList.remove("fa-angle-up");
-					ic.classList.add("fa-angle-down");
-				});
-				content.classList.add("active");
-				content.style.display = "block";
-				var i2 = header.querySelector("i");
-				if (i2) {
-					i2.classList.remove("fa-angle-down");
-					i2.classList.add("fa-angle-up");
-				}
-			}
-		});
-	});
-
-	/*==========  video-popup  ==========*/
-	/* Magnific Popup supprimé (LIB-02) : lien direct YouTube */
-
 	/*==========  Brand  ==========*/
 	if (document.querySelector(".sponsors-slider") && window.Swiper) {
 		new Swiper(".sponsors-slider", {
@@ -284,31 +231,6 @@
 				}
 			}
 		});
-	}
-
-	/*==========  Skill Bar  ==========*/
-	var skillBars = document.querySelectorAll(".skill__area-right-skill-item-bar, .skill__area-two-right-skill-item-bar");
-	if (skillBars.length) {
-		if ("IntersectionObserver" in window) {
-			var skillObserver = new IntersectionObserver(function (entries) {
-				entries.forEach(function (entry) {
-					if (entry.isIntersecting) {
-						var el = entry.target;
-						var percent = el.getAttribute("data-width");
-						el.style.width = (percent || 0) + "%";
-						skillObserver.unobserve(el);
-					}
-				});
-			}, { threshold: 0.1 });
-			skillBars.forEach(function (el) {
-				skillObserver.observe(el);
-			});
-		} else {
-			skillBars.forEach(function (el) {
-				var percent = el.getAttribute("data-width");
-				el.style.width = (percent || 0) + "%";
-			});
-		}
 	}
 
 	/*==========  testimonial  ==========*/
@@ -350,33 +272,52 @@
 		scrollPath.style.transition = scrollPath.style.WebkitTransition = "none";
 		scrollPath.style.strokeDasharray = pathLength + " " + pathLength;
 		scrollPath.style.strokeDashoffset = pathLength;
-		scrollPath.getBoundingClientRect();
 		scrollPath.style.transition = scrollPath.style.WebkitTransition = "stroke-dashoffset 10ms linear";
 		var updatescroll = function () {
 			var scroll = window.pageYOffset || document.documentElement.scrollTop || 0;
 			var height = (document.documentElement.scrollHeight || document.body.scrollHeight) - window.innerHeight;
 			var offset = height ? pathLength - (scroll * pathLength / height) : pathLength;
 			scrollPath.style.strokeDashoffset = offset;
+			var scrollUp = document.querySelector(".scroll-up");
+			if (scrollUp) {
+				if (scroll > 50) {
+					scrollUp.classList.add("active-scroll");
+				} else {
+					scrollUp.classList.remove("active-scroll");
+				}
+			}
 		};
 		updatescroll();
-		window.addEventListener("scroll", updatescroll);
+		var scrollTicking = false;
 		window.addEventListener("scroll", function () {
-			var scrollUp = document.querySelector(".scroll-up");
-			if (!scrollUp) {
+			if (scrollTicking) {
 				return;
 			}
-			if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 50) {
-				scrollUp.classList.add("active-scroll");
-			} else {
-				scrollUp.classList.remove("active-scroll");
-			}
-		});
+			scrollTicking = true;
+			window.requestAnimationFrame(function () {
+				updatescroll();
+				scrollTicking = false;
+			});
+		}, { passive: true });
+
 		var scrollBtn = document.querySelector(".scroll-up");
 		if (scrollBtn) {
+			var scrollToTop = function () {
+				var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+				window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+			};
 			scrollBtn.addEventListener("click", function (e) {
 				e.preventDefault();
-				window.scrollTo({ top: 0, behavior: "smooth" });
+				scrollToTop();
 				return false;
+			});
+			scrollBtn.addEventListener("keydown", function (e) {
+				if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+					if (e.key === " " || e.key === "Spacebar") {
+						e.preventDefault();
+					}
+					scrollToTop();
+				}
 			});
 		}
 	}
@@ -439,6 +380,46 @@
 		});
 	});
 
+	/*========== Envoi du formulaire de contact (Formspree) ==========*/
+	document.addEventListener("submit", function (e) {
+		var form = e.target;
+		if (!form || !form.getAttribute) {
+			return;
+		}
+		var action = form.getAttribute("action") || "";
+		if (action.indexOf("formspree.io") === -1) {
+			return;
+		}
+		var status = form.querySelector("#form-status") || document.querySelector("#form-status");
+		if (!status || typeof fetch !== "function" || typeof FormData !== "function") {
+			return;
+		}
+		if (form.getAttribute("data-mlv-submitting") === "true") {
+			e.preventDefault();
+			return;
+		}
+		e.preventDefault();
+		form.setAttribute("data-mlv-submitting", "true");
+		status.textContent = "Envoi en cours…";
+		fetch(action, {
+			method: "POST",
+			headers: { "Accept": "application/json" },
+			body: new FormData(form)
+		}).then(function (response) {
+			if (!response.ok) {
+				throw new Error("HTTP " + response.status);
+			}
+			return response.json().catch(function () { return {}; });
+		}).then(function () {
+			status.textContent = "Votre message a bien été envoyé. Merci, nous vous répondrons rapidement.";
+			form.reset();
+		}).catch(function () {
+			status.textContent = "Impossible d'envoyer le formulaire. Réessayez ou appelez le 418-313-4032.";
+		}).then(function () {
+			form.removeAttribute("data-mlv-submitting");
+		});
+	});
+
 	/*========== Visionneuse de galerie ==========*/
 	var popup = {
 		lastFocus: null,
@@ -476,21 +457,45 @@
 			});
 
 			document.addEventListener("keydown", function (e) {
-				if ((e.key === "Escape" || e.key === "Esc") && document.querySelector(".popup")) {
-					popup.close();
+				var activePopup = document.querySelector(".popup");
+				if (!activePopup) {
+					return;
 				}
-				if (e.key === "ArrowLeft" && document.querySelector(".popup")) {
+				if (e.key === "Escape" || e.key === "Esc") {
+					e.preventDefault();
+					popup.close();
+					return;
+				}
+				if (e.key === "ArrowLeft") {
 					e.preventDefault();
 					popup.navigate(-1);
+					return;
 				}
-				if (e.key === "ArrowRight" && document.querySelector(".popup")) {
+				if (e.key === "ArrowRight") {
 					e.preventDefault();
 					popup.navigate(1);
+					return;
 				}
-				var closeBtn = e.target.closest ? e.target.closest(".popup .close") : null;
-				if (closeBtn && (e.key === "Enter" || e.key === " " || e.key === "Spacebar")) {
-					e.preventDefault();
-					popup.close();
+				if (e.key === "Tab") {
+					var focusables = Array.prototype.slice.call(
+						activePopup.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+					).filter(function (el) {
+						return el.getAttribute("aria-hidden") !== "true";
+					});
+					if (!focusables.length) {
+						e.preventDefault();
+						return;
+					}
+					var first = focusables[0];
+					var last = focusables[focusables.length - 1];
+					var inside = activePopup.contains(document.activeElement);
+					if (e.shiftKey && (!inside || document.activeElement === first)) {
+						e.preventDefault();
+						last.focus();
+					} else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+						e.preventDefault();
+						first.focus();
+					}
 				}
 			});
 		},
@@ -538,11 +543,14 @@
 			bg.className = "bg";
 			popupEl.appendChild(bg);
 
-			var close = document.createElement("div");
+			var close = document.createElement("button");
+			close.type = "button";
 			close.className = "close";
-			close.setAttribute("role", "button");
-			close.setAttribute("tabindex", "0");
 			close.setAttribute("aria-label", "Fermer la visionneuse");
+			close.addEventListener("click", function (e) {
+				e.stopPropagation();
+				popup.close();
+			});
 			fig.appendChild(close);
 
 			var shadow = document.createElement("div");
@@ -704,7 +712,7 @@
 	// Service worker (cache offline) — enregistrement différé
 	if ("serviceWorker" in navigator) {
 		window.addEventListener("load", function () {
-			navigator.serviceWorker.register("/sw.js").catch(function () { });
+			navigator.serviceWorker.register("sw.js").catch(function () { });
 		});
 	}
 })();
