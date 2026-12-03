@@ -380,7 +380,7 @@
 		});
 	});
 
-	/*========== Envoi du formulaire de contact (Formspree) ==========*/
+	/*========== Envoi des formulaires Formspree ==========*/
 	document.addEventListener("submit", function (e) {
 		var form = e.target;
 		if (!form || !form.getAttribute) {
@@ -390,7 +390,7 @@
 		if (action.indexOf("formspree.io") === -1) {
 			return;
 		}
-		var status = form.querySelector("#form-status") || document.querySelector("#form-status");
+		var status = form.querySelector("[data-form-status]") || form.querySelector("#form-status") || document.querySelector("#form-status");
 		if (!status || typeof fetch !== "function" || typeof FormData !== "function") {
 			return;
 		}
@@ -400,22 +400,37 @@
 		}
 		e.preventDefault();
 		form.setAttribute("data-mlv-submitting", "true");
-		status.textContent = "Envoi en cours…";
+		status.className = (status.className || "").replace(/\bis-(success|error)\b/g, "").trim();
+		status.textContent = "Envoi en cours...";
 		fetch(action, {
 			method: "POST",
 			headers: { "Accept": "application/json" },
 			body: new FormData(form)
 		}).then(function (response) {
-			if (!response.ok) {
-				throw new Error("HTTP " + response.status);
-			}
-			return response.json().catch(function () { return {}; });
+			return response.json().catch(function () { return {}; }).then(function (data) {
+				if (!response.ok) {
+					var err = new Error("HTTP " + response.status);
+					err.data = data;
+					err.status = response.status;
+					throw err;
+				}
+				return data;
+			});
 		}).then(function () {
-			status.textContent = "Votre message a bien été envoyé. Merci, nous vous répondrons rapidement.";
+			status.textContent = "Votre demande a bien été envoyée. Merci, nous vous répondrons rapidement.";
+			if (status.className.indexOf("mlv-tool__status") !== -1) status.className += " is-success";
 			form.reset();
-		}).catch(function () {
-			status.textContent = "Impossible d'envoyer le formulaire. Réessayez ou appelez le 418-313-4032.";
-		}).then(function () {
+		}).catch(function (err) {
+			var msg = "Une erreur est survenue lors de l'envoi. Veuillez réessayer ou nous appeler directement au 418-313-4032.";
+			if (err && err.data && err.data.errors && err.data.errors[0] && err.data.errors[0].message) {
+				msg = err.data.errors[0].message;
+			} else if (err && err.status === 422) {
+				msg = "Certains champs sont invalides ou manquants. Vérifiez le formulaire et réessayez.";
+			}
+			if (typeof console !== "undefined" && console.error) console.error("Formspree submit error", err);
+			status.textContent = msg;
+			if (status.className.indexOf("mlv-tool__status") !== -1) status.className += " is-error";
+		}).finally(function () {
 			form.removeAttribute("data-mlv-submitting");
 		});
 	});

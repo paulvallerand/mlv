@@ -49,10 +49,10 @@ Source : [`docs/strategie_outils_industriels_mecanique_luc_vallerand.md`](strate
 
 | ID | Statut | P | E | Type | Outil | Portée / critères d’acceptation | Dépendances |
 |---|---|---:|:---:|---|---|---|---|
-| TL-030 | [ ] | P1 | M | Formulaire | Générateur de demande de fabrication | Champs : type projet, description, matériau, dimensions, quantité, procédés, échéancier, coordonnées, fichiers. « Je ne sais pas » permis. Préremplissage depuis autres outils. Confirmation + notification interne. | TL-000, TL-004 |
-| TL-031 | [ ] | P2 | M | Formulaire | Générateur de demande de réparation | Description bris, équipement, photos, urgence, site/atelier, coordonnées. Message clair non-urgence/sécurité ; lien téléphone/texto. | TL-000, TL-004 |
-| TL-032 | [ ] | P2 | M | Formulaire | Générateur de demande de maintenance | Équipement, contexte, fréquence/problème, disponibilité, site, fichiers. Route vers maintenance industrielle. | TL-000, TL-004 |
-| TL-033 | [ ] | P1 | M | Calculateur | Estimateur rentabilité réparation vs remplacement | Comparaison coûts réparation/remplacement, installation, arrêt, durée de vie anticipée. Résultat comparatif + hypothèses. Ne pas conclure sur sécurité/réparabilité ; CTA inspection/soumission. | TL-000, TL-003, TL-040 |
+| TL-030 | [x] | P1 | M | Formulaire | Générateur de demande de fabrication | Champs : type projet, description, matériau, dimensions, quantité, procédés, échéancier, coordonnées, fichiers. « Je ne sais pas » permis. Préremplissage depuis autres outils. Confirmation + notification interne. | TL-000, TL-004 |
+| TL-031 | [x] | P2 | M | Formulaire | Générateur de demande de réparation | Description bris, équipement, photos, urgence, site/atelier, coordonnées. Message clair non-urgence/sécurité ; lien téléphone/texto. | TL-000, TL-004 |
+| TL-032 | [x] | P2 | M | Formulaire | Générateur de demande de maintenance | Équipement, contexte, fréquence/problème, disponibilité, site, fichiers. Route vers maintenance industrielle. | TL-000, TL-004 |
+| TL-033 | [x] | P1 | M | Calculateur | Estimateur rentabilité réparation vs remplacement | Comparaison coûts réparation/remplacement, installation, arrêt, durée de vie anticipée. Résultat comparatif + hypothèses. Ne pas conclure sur sécurité/réparabilité ; CTA inspection/soumission. | TL-000, TL-003, TL-040 |
 
 ## Phase 4 — Calculateurs fabrication/production
 

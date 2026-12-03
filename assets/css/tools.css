@@ -59,3 +59,18 @@
   .mlv-tools-hero, .mlv-tools-section, .mlv-tool { padding:56px 0; }
   .mlv-tool__panel, .mlv-tool-card { padding:22px; }
 }
+
+
+/* Forms */
+.mlv-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.mlv-form-grid .mlv-tool__field--full { grid-column:1 / -1; }
+.mlv-tool__field input[type="file"] { padding:10px; background:#0d1111; }
+.mlv-tool__check { display:flex; gap:10px; align-items:flex-start; color:#c9cbcc; font-size:.9375rem; }
+.mlv-tool__check input { width:18px; height:18px; margin-top:2px; flex:0 0 18px; }
+.mlv-tool__notice { padding:14px 16px; border:1px solid rgba(244,106,73,.35); background:rgba(244,106,73,.08); color:#fff; font-size:.9375rem; }
+.mlv-tool__notice strong { color:#fff; }
+.mlv-tool__status { min-height:1.5em; font-size:.9375rem; color:#c9cbcc; margin-top:4px; }
+.mlv-tool__status.is-success { color:#9be3b4; }
+.mlv-tool__status.is-error { color:#ffb4a6; }
+.mlv-prefill-note { font-size:.875rem; color:#aeb2b3; margin:-4px 0 0; }
+@media (max-width: 767px) { .mlv-form-grid { grid-template-columns:1fr; } }

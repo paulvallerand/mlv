@@ -346,11 +346,82 @@
         '<div class="mlv-tool__kpi"><span>Main-d’œuvre affectée</span><strong>' + fmt(lossLabor) + ' $</strong></div>' +
         '<div class="mlv-tool__kpi"><span>Autres coûts</span><strong>' + fmt(other) + ' $</strong></div></div>' +
         '<p><strong>Scénarios rapides :</strong> 4 h = ' + fmt((4*prod)+(4*workers*labor)+other) + ' $ · 8 h = ' + fmt((8*prod)+(8*workers*labor)+other) + ' $ · 24 h = ' + fmt((24*prod)+(24*workers*labor)+other) + ' $</p>' +
+        '<div class="mlv-tool__cta"><a href="outil-estimateur-reparation-remplacement.html" class="theme-btn-1" data-track-cta="downtime-to-repair-replace">Comparer réparation vs remplacement</a></div>' +
         '<div class="mlv-tool__disclaimer">Estimation indicative. Séparez les coûts pour éviter le double comptage (ex. ne pas inclure la main-d’œuvre déjà comprise dans le coût horaire de production). Le coût réel dépend du contexte, des délais, de la sécurité et des impacts en aval.</div>';
+      try { localStorage.setItem('mlv_downtime_hourly', String(prod + (workers*labor))); localStorage.setItem('mlv_downtime_hours', String(hours)); } catch(e){}
       track('tool_calculate', { tool: 'downtime', hours: hours });
       track('tool_result', { tool: 'downtime' });
     });
     form.addEventListener('reset', function(){ setTimeout(function(){ result.hidden=true; result.textContent=''; },0); });
+  }
+
+  function initRepairReplace() {
+    var form = byId('tool-repair-replace');
+    if (!form) return;
+    var result = byId('repair-replace-result');
+    var started = false;
+    try {
+      var h = localStorage.getItem('mlv_downtime_hourly'); var dh = localStorage.getItem('mlv_downtime_hours');
+      if (h && byId('rr-downtime-cost') && !byId('rr-downtime-cost').value) byId('rr-downtime-cost').value = round(parseNumber(h),2);
+      if (dh && byId('rr-repair-downtime') && !byId('rr-repair-downtime').value) byId('rr-repair-downtime').value = round(parseNumber(dh),2);
+    } catch(e){}
+    form.addEventListener('focusin', function () { if (!started) { started = true; track('tool_start', { tool: 'repair-replace' }); } });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var repairCost = parseNumber(byId('rr-repair-cost').value) || 0;
+      var replaceCost = parseNumber(byId('rr-replace-cost').value) || 0;
+      var installCost = parseNumber(byId('rr-install-cost').value) || 0;
+      var downHourly = parseNumber(byId('rr-downtime-cost').value) || 0;
+      var repairDownH = parseNumber(byId('rr-repair-downtime').value) || 0;
+      var replaceDownH = parseNumber(byId('rr-replace-downtime').value) || 0;
+      var repairLife = parseNumber(byId('rr-repair-life').value) || 0;
+      var replaceLife = parseNumber(byId('rr-replace-life').value) || 0;
+      if (repairCost < 0 || replaceCost < 0) { result.hidden=false; result.innerHTML='<strong>Vérifiez les coûts.</strong>'; return; }
+      var repairTotal = repairCost + (downHourly * repairDownH);
+      var replaceTotal = replaceCost + installCost + (downHourly * replaceDownH);
+      var diff = Math.abs(repairTotal - replaceTotal);
+      function fmt(n){ return n.toLocaleString('fr-CA',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+      var cheaper = repairTotal === replaceTotal ? 'Coûts estimés similaires' : (repairTotal < replaceTotal ? 'Réparation estimée moins coûteuse à court terme' : 'Remplacement estimé moins coûteux à court terme');
+      var annualRepair = repairLife > 0 ? (repairTotal / repairLife) : NaN;
+      var annualReplace = replaceLife > 0 ? (replaceTotal / replaceLife) : NaN;
+      var lifeNote = '';
+      if (isFinite(annualRepair) && isFinite(annualReplace)) {
+        lifeNote = '<p><strong>Coût annualisé indicatif :</strong> réparation ' + fmt(annualRepair) + ' $/an · remplacement ' + fmt(annualReplace) + ' $/an (selon durées de vie saisies).</p>';
+      }
+      result.hidden = false;
+      result.innerHTML = '<div class="mlv-tool__kpis">' +
+        '<div class="mlv-tool__kpi"><span>Total réparation estimé</span><strong>' + fmt(repairTotal) + ' $</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Total remplacement estimé</span><strong>' + fmt(replaceTotal) + ' $</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Écart</span><strong>' + fmt(diff) + ' $</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Indication</span><strong style="font-size:1rem;line-height:1.3">' + cheaper + '</strong></div></div>' +
+        lifeNote +
+        '<div class="mlv-tool__disclaimer"><strong>Important :</strong> estimation indicative seulement. Cet outil ne conclut pas sur la sécurité, la conformité, la réparabilité réelle ou la cause racine. Une inspection par une personne compétente est requise avant décision, surtout si l’équipement présente un risque.</div>';
+      track('tool_calculate', { tool: 'repair-replace', cheaper: cheaper });
+      track('tool_result', { tool: 'repair-replace' });
+    });
+    form.addEventListener('reset', function(){ setTimeout(function(){ result.hidden=true; result.textContent=''; },0); });
+  }
+
+  function prefillLeadForms() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch(e) { return; }
+    if (!params || !params.toString()) return;
+    var map = {
+      type: ['mlv-type','mlv-maint-type'],
+      description: ['mlv-description','mlv-maint-desc','mlv-repair-desc'],
+      materiau: ['mlv-material'],
+      dimensions: ['mlv-dimensions'],
+      quantite: ['mlv-qty'],
+      echeancier: ['mlv-deadline','mlv-maint-availability'],
+      equipement: ['mlv-equip','mlv-maint-equip']
+    };
+    Object.keys(map).forEach(function(k){
+      var v = params.get(k);
+      if (!v) return;
+      map[k].forEach(function(id){ var el = byId(id); if (el && !el.value) el.value = v; });
+    });
+    var note = document.querySelector('[data-prefill-note]');
+    if (note) note.hidden = false;
   }
 
   document.addEventListener('click', function (e) {
@@ -374,4 +445,6 @@
   initWeight();
   initCut();
   initDowntime();
+  initRepairReplace();
+  prefillLeadForms();
 })();
