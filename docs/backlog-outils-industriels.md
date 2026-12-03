@@ -23,19 +23,19 @@ Source : [`docs/strategie_outils_industriels_mecanique_luc_vallerand.md`](strate
 
 | ID | Statut | P | E | Type | Livrable | Portée / critères d’acceptation | Dépendances |
 |---|---|---:|:---:|---|---|---|---|
-| TL-000 | [ ] | P1 | M | Socle | Template commun d’outil | Composants réutilisables : hero, formulaire, résultat, tableau hypothèses, FAQ, CTA, disclaimer, bloc « parler à un spécialiste ». Conforme aux patterns du site. | - |
+| TL-000 | [x] | P1 | M | Socle | Template commun d’outil | Composants réutilisables : hero, formulaire, résultat, tableau hypothèses, FAQ, CTA, disclaimer, bloc « parler à un spécialiste ». Conforme aux patterns du site. | - |
 | TL-001 | [ ] | P1 | S | Socle | Hub `Outils industriels` | Page index avec catégories Calculatrices / Convertisseurs / Préparer un projet ; cartes vers chaque outil ; liens depuis navigation/footer selon décision UX. | TL-000 |
-| TL-002 | [ ] | P1 | S | Socle | Instrumentation & SEO | Événements GA4, suivi conversion, ajout sitemap/robots/canonical, schéma FAQ/HowTo seulement si pertinent et valide. | TL-000 |
-| TL-003 | [ ] | P1 | S | Socle | Config données techniques | Tables configurables (densités matériaux, jauges par matériau/norme, taux/coûts internes, références). Source/révision documentée. | - |
-| TL-004 | [ ] | P1 | S | Socle | Formulaires & fichiers sécurisés | Validation, anti-spam, limite taille/type fichiers, consentement, conservation des données, message de confirmation. Réutilise Formspree/backend choisi. | TL-000 |
+| TL-002 | [~] | P1 | S | Socle | Instrumentation & SEO | Événements GA4, suivi conversion, ajout sitemap/robots/canonical, schéma FAQ/HowTo seulement si pertinent et valide. | TL-000 |
+| TL-003 | [~] | P1 | S | Socle | Config données techniques | Tables configurables (densités matériaux, jauges par matériau/norme, taux/coûts internes, références). Source/révision documentée. | - |
+| TL-004 | [~] | P1 | S | Socle | Formulaires & fichiers sécurisés | Validation, anti-spam, limite taille/type fichiers, consentement, conservation des données, message de confirmation. Réutilise Formspree/backend choisi. | TL-000 |
 
 ## Phase 1 — Quick wins SEO
 
 | ID | Statut | P | E | Type | Outil | Portée / critères d’acceptation | Dépendances |
 |---|---|---:|:---:|---|---|---|---|
-| TL-010 | [ ] | P1 | S | Convertisseur | Pouces / fractions / millimètres | Conversion décimale et fractionnaire ; arrondi configurable ; table de fractions courantes ; copier/réinitialiser. CTA vers découpe/fabrication. | TL-000, TL-002 |
-| TL-011 | [ ] | P1 | S | Convertisseur | Jauge de tôle / épaisseur | Conversion par matériau (acier, inox, aluminium min.) ; préciser système/table de référence ; avertir que la jauge varie selon matériau/norme. CTA découpe/fabrication. | TL-000, TL-003 |
-| TL-012 | [ ] | P2 | S | Convertisseur | Unités industrielles | Onglets/sections : PSI/bar/kPa, lb-pi/N·m, °F/°C, kg/lb, po³/cm³, pi/m, pi²/m². Unités claires, formules simples, CTA maintenance/fabrication. | TL-000, TL-002 |
+| TL-010 | [x] | P1 | S | Convertisseur | Pouces / fractions / millimètres | Conversion décimale et fractionnaire ; arrondi configurable ; table de fractions courantes ; copier/réinitialiser. CTA vers découpe/fabrication. | TL-000, TL-002 |
+| TL-011 | [x] | P1 | S | Convertisseur | Jauge de tôle / épaisseur | Conversion par matériau (acier, inox, aluminium min.) ; préciser système/table de référence ; avertir que la jauge varie selon matériau/norme. CTA découpe/fabrication. | TL-000, TL-003 |
+| TL-012 | [x] | P2 | S | Convertisseur | Unités industrielles | Onglets/sections : PSI/bar/kPa, lb-pi/N·m, °F/°C, kg/lb, po³/cm³, pi/m, pi²/m². Unités claires, formules simples, CTA maintenance/fabrication. | TL-000, TL-002 |
 
 ## Phase 2 — Calculateurs à forte intention
 

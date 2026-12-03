@@ -61,6 +61,30 @@
 		<priority>0.8</priority>
 	</url>
 	<url>
+		<loc>https://mecaniquelucv.com/outils-industriels.html</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://mecaniquelucv.com/outil-convertisseur-pouces-mm.html</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://mecaniquelucv.com/outil-convertisseur-jauge-mm.html</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://mecaniquelucv.com/outil-convertisseur-unites-industrielles.html</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
 		<loc>https://mecaniquelucv.com/contact.html</loc>
 		<lastmod>2026-11-15</lastmod>
 		<changefreq>yearly</changefreq>
