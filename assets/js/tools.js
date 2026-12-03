@@ -187,6 +187,172 @@
     form.addEventListener('reset', function () { setTimeout(function () { fillUnits(); result.hidden = true; result.textContent = ''; }, 0); });
   }
 
+  function initWeight() {
+    var form = byId('tool-weight');
+    if (!form) return;
+    var shape = byId('weight-shape');
+    var material = byId('weight-material');
+    var qty = byId('weight-qty');
+    var result = byId('weight-result');
+    var started = false;
+    var fields = {
+      plate: ['length','width','thickness'],
+      roundBar: ['length','diameter'],
+      squareBar: ['length','side'],
+      flatBar: ['length','width','thickness'],
+      tubeRound: ['length','outerDiameter','wall'],
+      tubeSquare: ['length','outerSide','wall'],
+      angle: ['length','legA','legB','thicknessA']
+    };
+
+    function updateFields() {
+      var active = fields[shape.value] || [];
+      form.querySelectorAll('[data-weight-field]').forEach(function (el) {
+        var on = active.indexOf(el.getAttribute('data-weight-field')) !== -1;
+        el.hidden = !on;
+        el.querySelectorAll('input').forEach(function (i) { i.disabled = !on; if (!on) i.value = ''; });
+      });
+    }
+    function volMm3() {
+      var L = parseNumber(byId('weight-length').value);
+      var W = parseNumber(byId('weight-width').value);
+      var T = parseNumber(byId('weight-thickness').value);
+      var D = parseNumber(byId('weight-diameter').value);
+      var S = parseNumber(byId('weight-side').value);
+      var OD = parseNumber(byId('weight-outer-diameter').value);
+      var OS = parseNumber(byId('weight-outer-side').value);
+      var wall = parseNumber(byId('weight-wall').value);
+      var legA = parseNumber(byId('weight-leg-a').value);
+      var legB = parseNumber(byId('weight-leg-b').value);
+      var tA = parseNumber(byId('weight-thickness-a').value);
+      switch (shape.value) {
+        case 'plate': case 'flatBar': if ([L,W,T].some(function(v){return !isFinite(v)||v<=0;})) return NaN; return L*W*T;
+        case 'roundBar': if ([L,D].some(function(v){return !isFinite(v)||v<=0;})) return NaN; return Math.PI*Math.pow(D/2,2)*L;
+        case 'squareBar': if ([L,S].some(function(v){return !isFinite(v)||v<=0;})) return NaN; return S*S*L;
+        case 'tubeRound': if ([L,OD,wall].some(function(v){return !isFinite(v)||v<=0;}) || wall*2>=OD) return NaN; var ir=OD/2-wall; return Math.PI*(Math.pow(OD/2,2)-Math.pow(ir,2))*L;
+        case 'tubeSquare': if ([L,OS,wall].some(function(v){return !isFinite(v)||v<=0;}) || wall*2>=OS) return NaN; var isd=OS-2*wall; return (OS*OS-isd*isd)*L;
+        case 'angle': if ([L,legA,legB,tA].some(function(v){return !isFinite(v)||v<=0;}) || tA>legA || tA>legB) return NaN; return (legA*tA + (legB-tA)*tA)*L;
+        default: return NaN;
+      }
+    }
+    updateFields();
+    shape.addEventListener('change', updateFields);
+    form.addEventListener('focusin', function () { if (!started) { started = true; track('tool_start', { tool: 'weight' }); } });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mat = data.materials[material.value];
+      var q = parseNumber(qty.value);
+      var vmm3 = volMm3();
+      if (!mat || !isFinite(q) || q<=0 || !isFinite(vmm3) || vmm3<=0) {
+        result.hidden = false;
+        result.innerHTML = '<strong>Vérifiez les valeurs.</strong> Toutes les dimensions doivent être positives et cohérentes (ex. épaisseur de paroi < diamètre extérieur).';
+        return;
+      }
+      var kgUnit = (vmm3 / 1e9) * mat.density;
+      var kgTotal = kgUnit * q;
+      var lbTotal = kgTotal * 2.2046226218;
+      result.hidden = false;
+      result.innerHTML = '<div class="mlv-tool__kpis">' +
+        '<div class="mlv-tool__kpi"><span>Poids unitaire</span><strong>' + round(kgUnit,3) + ' kg</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Poids total</span><strong>' + round(kgTotal,3) + ' kg</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Total en livres</span><strong>' + round(lbTotal,2) + ' lb</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Matériau</span><strong>' + mat.label + '</strong></div></div>' +
+        '<div class="mlv-tool__disclaimer">Estimation basée sur la géométrie saisie et une densité indicative (' + mat.density + ' kg/m³). Les dimensions réelles, tolérances, nuances, revêtements et profils commerciaux peuvent modifier le poids réel.</div>';
+      track('tool_calculate', { tool: 'weight', shape: shape.value, material: material.value, qty: q });
+      track('tool_result', { tool: 'weight' });
+    });
+    form.addEventListener('reset', function () { setTimeout(function () { updateFields(); result.hidden = true; result.textContent=''; }, 0); });
+  }
+
+  function initCut() {
+    var form = byId('tool-cut');
+    if (!form) return;
+    var mode = byId('cut-mode');
+    var result = byId('cut-result');
+    var started = false;
+    function updateMode() {
+      var isBar = mode.value === 'bar';
+      form.querySelectorAll('[data-cut-mode="bar"]').forEach(function(el){ el.hidden=!isBar; el.querySelectorAll('input').forEach(function(i){i.disabled=!isBar; if(!isBar)i.value='';}); });
+      form.querySelectorAll('[data-cut-mode="plate"]').forEach(function(el){ el.hidden=isBar; el.querySelectorAll('input').forEach(function(i){i.disabled=isBar; if(isBar)i.value='';}); });
+    }
+    updateMode();
+    mode.addEventListener('change', updateMode);
+    form.addEventListener('focusin', function () { if (!started) { started = true; track('tool_start', { tool: 'cut-optimizer' }); } });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var kerf = parseNumber(byId('cut-kerf').value) || 0;
+      var qty = parseNumber(byId('cut-qty').value);
+      if (!isFinite(qty) || qty<=0 || kerf<0) { result.hidden=false; result.innerHTML='<strong>Vérifiez les valeurs.</strong>'; return; }
+      var html='';
+      if (mode.value === 'bar') {
+        var stockL = parseNumber(byId('cut-stock-length').value);
+        var partL = parseNumber(byId('cut-part-length').value);
+        if ([stockL,partL].some(function(v){return !isFinite(v)||v<=0;}) || partL>stockL) { result.hidden=false; result.innerHTML='<strong>Vérifiez les longueurs.</strong> La pièce doit être plus petite ou égale à la matière première.'; return; }
+        var perBar = Math.floor((stockL + kerf) / (partL + kerf));
+        if (perBar < 1) { result.hidden=false; result.innerHTML='<strong>La pièce ne rentre pas dans la barre avec ces paramètres.</strong>'; return; }
+        var bars = Math.ceil(qty / perBar);
+        var usedPerBar = perBar * partL + Math.max(0, perBar-1) * kerf;
+        var wastePerBar = Math.max(0, stockL - usedPerBar);
+        var totalStock = bars * stockL;
+        var totalParts = qty * partL;
+        var wastePct = totalStock > 0 ? ((totalStock - totalParts) / totalStock * 100) : 0;
+        html = '<div class="mlv-tool__kpis"><div class="mlv-tool__kpi"><span>Barres nécessaires</span><strong>' + bars + '</strong></div><div class="mlv-tool__kpi"><span>Pièces / barre</span><strong>' + perBar + '</strong></div><div class="mlv-tool__kpi"><span>Chute / barre</span><strong>' + round(wastePerBar,2) + ' mm</strong></div><div class="mlv-tool__kpi"><span>Pertes estimées</span><strong>' + round(wastePct,1) + ' %</strong></div></div>';
+      } else {
+        var sL = parseNumber(byId('cut-stock-l').value), sW = parseNumber(byId('cut-stock-w').value);
+        var pL = parseNumber(byId('cut-part-l').value), pW = parseNumber(byId('cut-part-w').value);
+        if ([sL,sW,pL,pW].some(function(v){return !isFinite(v)||v<=0;})) { result.hidden=false; result.innerHTML='<strong>Vérifiez les dimensions.</strong>'; return; }
+        function count(sw,sh,pw,ph){ return Math.floor((sw+kerf)/(pw+kerf)) * Math.floor((sh+kerf)/(ph+kerf)); }
+        var c1 = count(sL,sW,pL,pW), c2 = count(sL,sW,pW,pL);
+        var perPlate = Math.max(c1,c2);
+        var rotated = c2 > c1;
+        if (perPlate < 1) { result.hidden=false; result.innerHTML='<strong>La pièce ne rentre pas dans la plaque avec ces paramètres.</strong>'; return; }
+        var plates = Math.ceil(qty / perPlate);
+        var stockArea = plates * sL * sW;
+        var partArea = qty * pL * pW;
+        var wastePct2 = stockArea>0 ? ((stockArea-partArea)/stockArea*100) : 0;
+        html = '<div class="mlv-tool__kpis"><div class="mlv-tool__kpi"><span>Plaques nécessaires</span><strong>' + plates + '</strong></div><div class="mlv-tool__kpi"><span>Pièces / plaque</span><strong>' + perPlate + '</strong></div><div class="mlv-tool__kpi"><span>Orientation</span><strong>' + (rotated?'Rotation optimale':'Normale') + '</strong></div><div class="mlv-tool__kpi"><span>Pertes estimées</span><strong>' + round(wastePct2,1) + ' %</strong></div></div>';
+      }
+      html += '<div class="mlv-tool__disclaimer">Estimation simple en disposition droite (guillotine/grille). Elle ne remplace pas un logiciel de nesting professionnel, ne tient pas compte des contraintes complexes de grain, de bridage, de formes irrégulières ou d’optimisation multi-formats.</div>';
+      result.hidden = false;
+      result.innerHTML = html;
+      track('tool_calculate', { tool: 'cut-optimizer', mode: mode.value, qty: qty });
+      track('tool_result', { tool: 'cut-optimizer' });
+    });
+    form.addEventListener('reset', function(){ setTimeout(function(){ updateMode(); result.hidden=true; result.textContent=''; },0); });
+  }
+
+  function initDowntime() {
+    var form = byId('tool-downtime');
+    if (!form) return;
+    var result = byId('downtime-result');
+    var started = false;
+    form.addEventListener('focusin', function () { if (!started) { started = true; track('tool_start', { tool: 'downtime' }); } });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var hours = parseNumber(byId('down-hours').value);
+      var prod = parseNumber(byId('down-prod-cost').value) || 0;
+      var workers = parseNumber(byId('down-workers').value) || 0;
+      var labor = parseNumber(byId('down-labor-cost').value) || 0;
+      var other = parseNumber(byId('down-other-cost').value) || 0;
+      if (!isFinite(hours) || hours <= 0) { result.hidden=false; result.innerHTML='<strong>Entrez une durée d’arrêt valide.</strong>'; return; }
+      var lossProd = hours * prod;
+      var lossLabor = hours * workers * labor;
+      var total = lossProd + lossLabor + other;
+      function fmt(n){ return n.toLocaleString('fr-CA',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+      result.hidden = false;
+      result.innerHTML = '<div class="mlv-tool__kpis">' +
+        '<div class="mlv-tool__kpi"><span>Coût total estimé</span><strong>' + fmt(total) + ' $</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Production perdue</span><strong>' + fmt(lossProd) + ' $</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Main-d’œuvre affectée</span><strong>' + fmt(lossLabor) + ' $</strong></div>' +
+        '<div class="mlv-tool__kpi"><span>Autres coûts</span><strong>' + fmt(other) + ' $</strong></div></div>' +
+        '<p><strong>Scénarios rapides :</strong> 4 h = ' + fmt((4*prod)+(4*workers*labor)+other) + ' $ · 8 h = ' + fmt((8*prod)+(8*workers*labor)+other) + ' $ · 24 h = ' + fmt((24*prod)+(24*workers*labor)+other) + ' $</p>' +
+        '<div class="mlv-tool__disclaimer">Estimation indicative. Séparez les coûts pour éviter le double comptage (ex. ne pas inclure la main-d’œuvre déjà comprise dans le coût horaire de production). Le coût réel dépend du contexte, des délais, de la sécurité et des impacts en aval.</div>';
+      track('tool_calculate', { tool: 'downtime', hours: hours });
+      track('tool_result', { tool: 'downtime' });
+    });
+    form.addEventListener('reset', function(){ setTimeout(function(){ result.hidden=true; result.textContent=''; },0); });
+  }
+
   document.addEventListener('click', function (e) {
     var link = e.target.closest('[data-track-cta]');
     if (!link) return;
@@ -205,4 +371,7 @@
   initInchMm();
   initGauge();
   initUnits();
+  initWeight();
+  initCut();
+  initDowntime();
 })();

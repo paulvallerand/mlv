@@ -85,6 +85,24 @@
 		<priority>0.7</priority>
 	</url>
 	<url>
+		<loc>https://mecaniquelucv.com/outil-calculateur-poids-metal.html</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://mecaniquelucv.com/outil-calculateur-optimisation-coupe.html</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://mecaniquelucv.com/outil-calculateur-cout-immobilisation.html</loc>
+		<lastmod>2026-12-02</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.7</priority>
+	</url>
+	<url>
 		<loc>https://mecaniquelucv.com/contact.html</loc>
 		<lastmod>2026-11-15</lastmod>
 		<changefreq>yearly</changefreq>

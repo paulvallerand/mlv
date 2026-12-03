@@ -41,9 +41,9 @@ Source : [`docs/strategie_outils_industriels_mecanique_luc_vallerand.md`](strate
 
 | ID | Statut | P | E | Type | Outil | Portée / critères d’acceptation | Dépendances |
 |---|---|---:|:---:|---|---|---|---|
-| TL-020 | [ ] | P1 | M | Calculateur | Poids des matériaux | Formes : plaque/tôle, barre ronde, barre carrée/rect., tube rond, tube carré/rect., cornière optionnelle. Matériaux configurables. Résultat unitaire/total, kg/lb, hypothèses densité. CTA soumission/découpe. | TL-000, TL-003 |
-| TL-021 | [ ] | P1 | L | Calculateur | Quantité et optimisation de coupe | Entrées : matière, pièce, quantité, trait de coupe, marge, orientation. Résultat : nb barres/plaques, pièces/matière, chute, perte %. Expliquer limite (pas un nesting pro). CTA découpe/fabrication. | TL-000, TL-003 |
-| TL-040 | [ ] | P1 | M | Calculateur | Coût d’immobilisation d’une machine | Entrées : durée arrêt, coût horaire production, nb employés, coût main-d’œuvre, autres coûts. Résultat : coût total, détail, scénarios durée. Éviter double comptage ; avertissement estimatif. CTA réparation/maintenance. | TL-000, TL-003 |
+| TL-020 | [x] | P1 | M | Calculateur | Poids des matériaux | Formes : plaque/tôle, barre ronde, barre carrée/rect., tube rond, tube carré/rect., cornière optionnelle. Matériaux configurables. Résultat unitaire/total, kg/lb, hypothèses densité. CTA soumission/découpe. | TL-000, TL-003 |
+| TL-021 | [x] | P1 | L | Calculateur | Quantité et optimisation de coupe | Entrées : matière, pièce, quantité, trait de coupe, marge, orientation. Résultat : nb barres/plaques, pièces/matière, chute, perte %. Expliquer limite (pas un nesting pro). CTA découpe/fabrication. | TL-000, TL-003 |
+| TL-040 | [x] | P1 | M | Calculateur | Coût d’immobilisation d’une machine | Entrées : durée arrêt, coût horaire production, nb employés, coût main-d’œuvre, autres coûts. Résultat : coût total, détail, scénarios durée. Éviter double comptage ; avertissement estimatif. CTA réparation/maintenance. | TL-000, TL-003 |
 
 ## Phase 3 — Conversion de leads
 
