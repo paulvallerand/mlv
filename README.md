@@ -40,12 +40,12 @@
 |---|---|
 | Type de site | Site vitrine statique (HTML/CSS/JavaScript) |
 | Langue | Français (`lang="fr"`) |
-| Nombre de pages | 9 fichiers HTML (8 pages publiques + `404.html`) |
+| Nombre de pages | 24 fichiers HTML (pages publiques, pages de demande, outils et `404.html`) |
 | Domaine | [mecaniquelucv.com](https://mecaniquelucv.com) |
 | Hébergement | GitHub Pages (fichier `CNAME`) |
 | Année de fondation | 2019 |
 | Activités | Fabrication, maintenance industrielle, soudage, découpe, installation, modification, réparation |
-| Analytics | Google Analytics 4 — identifiant `G-TNM9JC9YL7` |
+| Analytics | Google Analytics 4 — identifiant `G-TNM9JC9YL7`, chargé automatiquement avec désactivation possible (`assets/js/consent.js`) |
 
 Le site est **entièrement statique** : aucune base de données, aucun serveur applicatif, aucun formulaire côté serveur. Il peut être ouvert directement dans un navigateur ou publié sur n'importe quel hébergeur de fichiers statiques.
 
@@ -192,9 +192,17 @@ Affiche les coordonnées dans la bannière :
 - Téléphone cliquable : `tel:418-313-4032`
 - Adresse postale sur trois lignes
 
-> Il n'y a **pas de formulaire de contact**. L'utilisateur doit utiliser son client courriel ou téléphoner.
+La page contient aussi un **formulaire de demande** envoyé par Formspree (`https://formspree.io/f/xaeoqdrn`). Le formulaire exige une case de consentement obligatoire, non cochée par défaut, qui renvoie à la politique de confidentialité.
 
-### 5.3 Pages de service
+Les pages `demande-fabrication.html`, `demande-maintenance.html` et `demande-reparation.html` utilisent le même service Formspree et la même case de consentement obligatoire.
+
+### 5.3 `politique-confidentialite.html`
+
+Page de politique de confidentialité conforme à la Loi 25 (Québec) : responsable désigné, renseignements recueillis par les formulaires, mesure d'audience, témoins, communication à des tiers (Formspree, Google, GitHub, YouTube), transferts hors Québec, durées de conservation, sécurité, droits des personnes, exercice des droits, plaintes auprès de la Commission d'accès à l'information et coordonnées.
+
+La page est liée depuis le pied de page de toutes les pages et depuis la case de consentement de chaque formulaire. Le bouton « Désactiver les témoins Analytics » permet de désactiver ou de réactiver la mesure d'audience.
+
+### 5.4 Pages de service
 
 Les cinq pages suivent le même modèle :
 
@@ -455,21 +463,24 @@ Chaque dossier contient les JPG d'origine plus deux variantes WebP par photo : u
 
 ## 12. Mesure d'audience (Google Analytics)
 
-Le suivi Google Analytics 4 est intégré dans le `<head>` de chaque page :
+Google Analytics 4 est chargé automatiquement par le gestionnaire `assets/js/consent.js`, inclus dans chaque page :
 
 ```html
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNM9JC9YL7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-TNM9JC9YL7');
-</script>
+<script src="assets/js/consent.js" defer></script>
 ```
 
-- Identifiant de mesure : **`G-TNM9JC9YL7`**
-- Pour le remplacer : modifier les **deux occurrences** dans chacune des 9 pages.
-- En cas de mise en conformité RGPD/Loi 25 (Québec), prévoir une **bannière de consentement** avant le chargement du script Analytics. Actuellement, le script se charge immédiatement.
+`assets/js/consent.js` :
+
+- charge `gtag.js` (identifiant **`G-TNM9JC9YL7`**) dès l'ouverture de la page, sans bannière ni clic préalable;
+- conserve une éventuelle désactivation dans `localStorage` sous la clé `mlv-consent-analytics`;
+- ne charge plus Analytics sur les pages suivantes si l'utilisateur a désactivé les témoins;
+- supprime les témoins `_ga` / `_gid` lors d'une désactivation, puis recharge la page;
+- limite l'expiration des témoins Analytics à 13 mois (`cookie_expires`);
+- expose un bouton de désactivation/réactivation (`[data-consent-toggle]`) dans la politique de confidentialité.
+
+Pour remplacer l'identifiant de mesure, modifier la constante `GA_ID` dans `assets/js/consent.js` (une seule occurrence).
+
+> Aucun témoin publicitaire n'est utilisé. La mesure d'audience est active par défaut; l'utilisateur peut la désactiver en tout temps depuis la politique de confidentialité ou son navigateur.
 
 ### Événements GA4 (phase 3)
 
@@ -657,12 +668,13 @@ Fichiers concernés : `index.html` et `services-tous.html`.
 | 14 | Police `Inter` déclarée mais non importée | `assets/sass/style.css` | Basse | ✅ Corrigé : Inter importée dans `phase1.css` |
 <|end|> 15 | Dossiers/fichiers inutilisés : `bootstrap/`, `.vs/`, `*.old`, doublons PNG | Racine | Basse | ✅ Corrigé en phase 3 (sauf `.vs/`, à exclure via `.gitignore`) |
 | 16 | Absence de `robots.txt`, `sitemap.xml`, `404.html` | Racine | Basse | ✅ Corrigé (phase 2) |
-| 17 | Pas de bannière de consentement Analytics | Toutes les pages | Selon juridiction | ⏳ À évaluer |
+| 17 | Pas de gestion des témoins Analytics | Toutes les pages | Moyenne | ✅ Corrigé : `assets/js/consent.js`, chargement automatique de GA4 et désactivation possible |
 | 18 | Visionneuse non utilisable au clavier | `assets/js/custom.js` | Moyenne | ✅ Corrigé : Entrée/Espace, Échap, focus géré (phase 1) |
 | 19 | Pas de bouton d'appel mobile | Toutes les pages | Moyenne | ✅ Corrigé : `.mlv-callbar` sous 991 px (phase 1) |
 | 20 | Pas de `<h1>` ni de sections de réassurance sur l'accueil | `index.html`, pages de service | Haute | ✅ Corrigé (phase 1) |
 | 21 | CSS et polices bloquants (Font Awesome ~221 Ko, Bootstrap ~160 Ko, `style.css` ~129 Ko ; polices Google en `@import`) | Toutes les pages | Moyenne | ⏳ À optimiser (purge CSS, sous-ensemble Font Awesome, `preconnect`) |
 | 22 | LCP supérieur à 2,5 s en local (7,0 à 7,4 s) | Accueil, Fabrication | Haute | ⏳ Mesure réelle après déploiement |
+| 23 | Absence de politique de confidentialité malgré les formulaires et Analytics | Toutes les pages | Haute (Loi 25) | ✅ Corrigé : `politique-confidentialite.html`, lien dans chaque pied de page et consentement dans chaque formulaire |
 
 ---
 
@@ -675,7 +687,7 @@ Fichiers concernés : `index.html` et `services-tous.html`.
 - ✅ Ajouter les sections « Pourquoi nous choisir » et « Notre processus » (fait en phase 1).
 - Ajouter des témoignages clients (uniquement réels et autorisés) ou des projets phares.
 - Ajouter des horaires d'ouverture et une zone de service sur la page contact.
-- Envisager un formulaire de contact (via un service externe comme Formspree, Netlify Forms ou un simple `mailto:` amélioré).
+- ✅ Formulaire de contact et formulaires de demande en place (Formspree), avec consentement obligatoire et lien vers la politique de confidentialité.
 
 ### Technique
 
@@ -732,7 +744,9 @@ Fichiers concernés : `index.html` et `services-tous.html`.
 - [x] Aucun texte provisoire (`...`, `a b`, `#`) ne reste visible, sauf les liens sociaux en attente.
 - [x] Le site est testé sur mobile, tablette et ordinateur.
 - [ ] Le domaine `mecaniquelucv.com` répond en HTTPS.
-- [ ] Google Analytics reçoit bien les visites et les événements.
+- [ ] Google Analytics reçoit bien les visites et les événements (chargement automatique, désactivation possible depuis la politique).
+- [ ] La politique de confidentialité est accessible depuis chaque page et la case de consentement bloque l'envoi des formulaires si elle n'est pas cochée.
+- [ ] Les coordonnées du responsable de la protection des renseignements personnels sont exactes (à confirmer par le propriétaire).
 - [ ] Le fichier `CNAME` contient toujours le bon domaine.
 - [ ] Une sauvegarde du dépôt est disponible avant les changements majeurs.
 

@@ -1,10 +1,11 @@
 // Service worker — cache des assets statiques pour une expérience mobile plus rapide
-const CACHE = 'mlv-v13';
+const CACHE = 'mlv-v14';
 const ASSETS = [
   './',
   './index.html',
   './notre-mission.html',
   './contact.html',
+  './politique-confidentialite.html',
   './services-tous.html',
   './outils-industriels.html',
   './outil-convertisseur-pouces-mm.html',
@@ -21,6 +22,7 @@ const ASSETS = [
   './assets/css/deferred.css',
   './assets/css/tools.css',
   './assets/js/custom.js',
+  './assets/js/consent.js',
   './assets/js/tools.js',
   './assets/img/logo-1.webp',
   './assets/img/banner.webp',

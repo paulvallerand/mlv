@@ -313,7 +313,7 @@ Le pied de page actuel contient uniquement le logo, deux icônes sociales et tro
 - Liens vers les 5 services.
 - Liens Facebook et Instagram réels.
 - Mention « © 2026 Mécanique Luc Vallerand. Tous droits réservés. »
-- Lien vers la politique de confidentialité si Analytics est conservé.
+- ✅ Lien vers la politique de confidentialité (`politique-confidentialite.html`), présent dans chaque pied de page.
 
 **Ajouter aussi un bouton d'appel flottant sur mobile** :
 
