@@ -89,7 +89,8 @@ Municipalités confirmées par le propriétaire le 13 novembre 2026 :
 
 - [x] Confirmer que les sept activités ci-dessus sont réellement offertes.
 - [x] Préciser celles qui ne le sont pas : aucune activité à retirer.
-- [ ] Ajouter les services manquants (ex. pliage, usinage, sablage, peinture), s'ils existent.
+- [ ] Ajouter les services manquants, s'ils existent : pliage, usinage, sablage, peinture, **réparation de radiateurs/chaudières/fours industriels**, **maintenance électrique**.
+- [ ] Confirmer les secteurs d'usage des pièces fabriquées : **bâtiment / construction**, **composants électriques métalliques** (requêtes observées dans Search Console le 24 décembre 2026 ; non publiées tant que non validées). Voir [`analyse-requetes-search-console.md`](analyse-requetes-search-console.md).
 
 ## 5. Matériaux et procédés
 
@@ -189,6 +190,8 @@ Municipalités confirmées par le propriétaire le 13 novembre 2026 :
 10. Quelles preuves pouvez-vous publier : nombre de projets, ancienneté, délais, garanties, assurances, certifications ?
 11. Quelles sont les URL Facebook et Instagram, et la fiche Google Business Profile ?
 12. Autorisez-vous la publication des photos, témoignages et logos clients ? Lesquels ?
+13. Google affiche l'entreprise pour « réparation radiateur beauce » (95 impressions, 0 clic) et « garage ste claire ». Offrez-vous la réparation de radiateurs, chaudières ou fours industriels ? Quelle est votre fiche Google Business Profile et quelle catégorie y est publiée ?
+14. Fabriquez-vous des pièces pour le bâtiment/la construction ou des composants électriques métalliques ? Offrez-vous l'usinage, le pliage ou la maintenance électrique ? — **⛔ À CONFIRMER avant tout contenu.**
 
 ## 11. Décisions à prendre (arbitrages)
 

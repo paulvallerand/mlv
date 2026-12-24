@@ -4,6 +4,7 @@
 > Périmètre : SEO local, optimisation du site, contenu, réputation et présence en ligne.
 > Hors périmètre : refonte graphique complète, changement d'hébergeur, développement applicatif.
 > **Avancement (15 novembre 2026)** : `SITE-02`, `SITE-04`, `SITE-05` réalisés côté site (titles/meta prioritaires, pages `services-soudage.html` et `services-maintenance-industrielle.html`, intégration menus/pieds de page/`services-tous.html`/formulaire contact/sitemap). Les tâches GBP, avis, analytics/Search Console, citations, contenu validé et données non confirmées restent à traiter.
+> **Avancement (24 décembre 2026)** : analyse des requêtes Search Console dans [`analyse-requetes-search-console.md`](analyse-requetes-search-console.md) — titles/meta/OG/H1 et contenus/FAQ/maillage ajustés sur `services-tous.html`, `services-fabrication.html`, `services-decoupe.html` et les calculateurs « poids matière » / « optimisation de la découpe » (alimente `SITE-07`, `SITE-08` et `MES-04`). Priorité externe : corriger les catégories GBP/citations (`GBP-02`, `CIT-01`) pour expliquer les 95 impressions de « réparation radiateur beauce », et confirmer les services connexes avant publication (`SITE-01`). `MES-03` reste à compléter avec les colonnes Position/Page.
 
 ## Mode d'emploi
 
