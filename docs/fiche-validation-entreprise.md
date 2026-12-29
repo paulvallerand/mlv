@@ -91,6 +91,7 @@ Municipalités confirmées par le propriétaire le 13 novembre 2026 :
 - [x] Préciser celles qui ne le sont pas : aucune activité à retirer.
 - [ ] Ajouter les services manquants, s'ils existent : pliage, usinage, sablage, peinture, **réparation de radiateurs/chaudières/fours industriels**, **maintenance électrique**.
 - [ ] Confirmer les secteurs d'usage des pièces fabriquées : **bâtiment / construction**, **composants électriques métalliques** (requêtes observées dans Search Console le 24 décembre 2026 ; non publiées tant que non validées). Voir [`analyse-requetes-search-console.md`](analyse-requetes-search-console.md).
+- [x] **Exclu (confirmé le 28 décembre 2026)** : l'entretien et la maintenance de **portes automatiques et de portes commerciales** ne sont **pas offerts**. Ne jamais publier de contenu ni de catégorie associée ; vérifier GBP et annuaires au besoin.
 
 ## 5. Matériaux et procédés
 
@@ -192,6 +193,7 @@ Municipalités confirmées par le propriétaire le 13 novembre 2026 :
 12. Autorisez-vous la publication des photos, témoignages et logos clients ? Lesquels ?
 13. Google affiche l'entreprise pour « réparation radiateur beauce » (95 impressions, 0 clic) et « garage ste claire ». Offrez-vous la réparation de radiateurs, chaudières ou fours industriels ? Quelle est votre fiche Google Business Profile et quelle catégorie y est publiée ?
 14. Fabriquez-vous des pièces pour le bâtiment/la construction ou des composants électriques métalliques ? Offrez-vous l'usinage, le pliage ou la maintenance électrique ? — **⛔ À CONFIRMER avant tout contenu.**
+15. Offrez-vous l'entretien préventif de portes automatiques ou la maintenance de portes commerciales ? (Requêtes observées dans Search Console le 28 décembre 2026.) — **✅ Confirmé NON le 28 décembre 2026 : pas offert.**
 
 ## 11. Décisions à prendre (arbitrages)
 
