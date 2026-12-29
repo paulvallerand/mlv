@@ -1,140 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
-		<loc>https://mecaniquelucv.com/</loc>
-		<lastmod>2026-11-15</lastmod>
+		index.html : 2026-11-15 -> 2026-12-20 <loc>https://mecaniquelucv.com/</loc>
+		<lastmod>2026-12-20</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>1.0</priority>
 	</url>
 	<url>
 		<loc>https://mecaniquelucv.com/services-tous.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		<lastmod>2026-12-24</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.9</priority>
 	</url>
 	<url>
 		<loc>https://mecaniquelucv.com/services-decoupe.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		<lastmod>2026-12-24</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
 		<loc>https://mecaniquelucv.com/services-fabrication.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		<lastmod>2026-12-24</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
 		<loc>https://mecaniquelucv.com/services-installation.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		<lastmod>2026-12-28</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/services-modification.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		services-modification.html : 2026-11-15 -> 2026-12-20 <loc>https://mecaniquelucv.com/services-modification.html</loc>
+		<lastmod>2026-12-20</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/services-reparation.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		services-reparation.html : 2026-11-15 -> 2026-12-20 <loc>https://mecaniquelucv.com/services-reparation.html</loc>
+		<lastmod>2026-12-20</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/services-soudage.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		services-soudage.html : 2026-11-15 -> 2026-12-20 <loc>https://mecaniquelucv.com/services-soudage.html</loc>
+		<lastmod>2026-12-20</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/services-maintenance-industrielle.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		services-maintenance-industrielle.html : 2026-11-15 -> 2026-12-20 <loc>https://mecaniquelucv.com/services-maintenance-industrielle.html</loc>
+		<lastmod>2026-12-20</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/notre-mission.html</loc>
-		<lastmod>2026-11-16</lastmod>
+		notre-mission.html : 2026-11-16 -> 2026-12-07 <loc>https://mecaniquelucv.com/notre-mission.html</loc>
+		<lastmod>2026-12-07</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
 		<loc>https://mecaniquelucv.com/outils-industriels.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		<lastmod>2026-12-24</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/outil-convertisseur-pouces-mm.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		outil-convertisseur-pouces-mm.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/outil-convertisseur-pouces-mm.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.7</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/outil-convertisseur-jauge-mm.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		outil-convertisseur-jauge-mm.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/outil-convertisseur-jauge-mm.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.7</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/outil-convertisseur-unites-industrielles.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		outil-convertisseur-unites-industrielles.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/outil-convertisseur-unites-industrielles.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.7</priority>
 	</url>
 	<url>
 		<loc>https://mecaniquelucv.com/outil-calculateur-poids-metal.html</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-24</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
 		<loc>https://mecaniquelucv.com/outil-calculateur-optimisation-coupe.html</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-24</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/outil-calculateur-cout-immobilisation.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		outil-calculateur-cout-immobilisation.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/outil-calculateur-cout-immobilisation.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.7</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/outil-estimateur-reparation-remplacement.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		outil-estimateur-reparation-remplacement.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/outil-estimateur-reparation-remplacement.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.7</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/demande-fabrication.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		demande-fabrication.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/demande-fabrication.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/demande-reparation.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		demande-reparation.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/demande-reparation.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/demande-maintenance.html</loc>
-		<lastmod>2026-12-02</lastmod>
+		demande-maintenance.html : 2026-12-02 -> 2026-12-10 <loc>https://mecaniquelucv.com/demande-maintenance.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/contact.html</loc>
-		<lastmod>2026-11-15</lastmod>
+		contact.html : 2026-11-15 -> 2026-12-07 <loc>https://mecaniquelucv.com/contact.html</loc>
+		<lastmod>2026-12-07</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.7</priority>
 	</url>
 	<url>
-		<loc>https://mecaniquelucv.com/politique-confidentialite.html</loc>
-		<lastmod>2026-12-07</lastmod>
+		politique-confidentialite.html : 2026-12-07 -> 2026-12-10 <loc>https://mecaniquelucv.com/politique-confidentialite.html</loc>
+		<lastmod>2026-12-10</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.3</priority>
 	</url>
